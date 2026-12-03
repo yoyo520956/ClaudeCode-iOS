@@ -1,0 +1,14 @@
+# Xcode
+build/
+DerivedData/
+*.xcarchive
+*.ipa
+*.mobileprovision
+!ci/*.mobileprovision.base64
+
+# macOS
+.DS_Store
+
+# 本地临时
+*.bak
+/tmp/

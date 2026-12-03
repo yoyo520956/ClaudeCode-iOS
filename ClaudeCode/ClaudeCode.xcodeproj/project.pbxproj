@@ -1,0 +1,265 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+/* Begin PBXBuildFile section */
+		E5CC0001 /* ClaudeCodeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CC0002 /* ClaudeCodeApp.swift */; };
+		E5CC0003 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CC0004 /* MainView.swift */; };
+		E5CC0005 /* TerminalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CC0006 /* TerminalView.swift */; };
+		E5CC0007 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CC0008 /* SettingsView.swift */; };
+		E5CC0009 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CC000A /* SplashView.swift */; };
+		E5CC000B /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CC000C /* AppConfig.swift */; };
+		E5CC000D /* ISHConnector.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CC000E /* ISHConnector.swift */; };
+		E5CC000F /* ClaudeCodeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CC0010 /* ClaudeCodeManager.swift */; };
+		E5CC0070 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = E5CC0071 /* LaunchScreen.storyboard */; };
+		E5CC0072 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E5CC0073 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+/* Begin PBXFileReference section */
+		E5CC0002 /* ClaudeCodeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeCodeApp.swift; sourceTree = "<group>"; };
+		E5CC0004 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		E5CC0006 /* TerminalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalView.swift; sourceTree = "<group>"; };
+		E5CC0008 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		E5CC000A /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
+		E5CC000C /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		E5CC000E /* ISHConnector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ISHConnector.swift; sourceTree = "<group>"; };
+		E5CC0010 /* ClaudeCodeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeCodeManager.swift; sourceTree = "<group>"; };
+		E5CC0011 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "Info.plist"; sourceTree = "<group>"; };
+		E5CC0071 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		E5CC0073 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E5CC0012 /* ClaudeCode.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ClaudeCode.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+/* Begin PBXGroup section */
+		E5CC0020 = {
+			isa = PBXGroup;
+			children = (
+				E5CC0021 /* ClaudeCode */,
+				E5CC0022 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E5CC0021 /* ClaudeCode */ = {
+			isa = PBXGroup;
+			children = (
+				E5CC0002 /* ClaudeCodeApp.swift */,
+				E5CC0023 /* Views */,
+				E5CC0024 /* Models */,
+				E5CC0025 /* Services */,
+				E5CC0026 /* Resources */,
+			);
+			path = ClaudeCode;
+			sourceTree = "<group>";
+		};
+		E5CC0022 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E5CC0012 /* ClaudeCode.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E5CC0023 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				E5CC0004 /* MainView.swift */,
+				E5CC0006 /* TerminalView.swift */,
+				E5CC0008 /* SettingsView.swift */,
+				E5CC000A /* SplashView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		E5CC0024 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				E5CC000C /* AppConfig.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		E5CC0025 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				E5CC000E /* ISHConnector.swift */,
+				E5CC0010 /* ClaudeCodeManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		E5CC0026 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				E5CC0011 /* Info.plist */,
+				E5CC0071 /* LaunchScreen.storyboard */,
+				E5CC0073 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+/* Begin PBXNativeTarget section */
+		E5CC0030 /* ClaudeCode */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E5CC0050 /* Build configuration list for PBXNativeTarget "ClaudeCode" */;
+			buildPhases = (
+				E5CC0031 /* Sources */,
+				E5CC0032 /* Frameworks */,
+				E5CC0033 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ClaudeCode;
+			productName = ClaudeCode;
+			productReference = E5CC0012 /* ClaudeCode.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+/* Begin PBXProject section */
+		E5CC0040 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					E5CC0030 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = E5CC0051 /* Build configuration list for PBXProject */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				"zh-Hans",
+			);
+			mainGroup = E5CC0020;
+			productRefGroup = E5CC0022 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E5CC0030 /* ClaudeCode */,
+			);
+		};
+/* End PBXProject section */
+/* Begin PBXResourcesBuildPhase section */
+		E5CC0033 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E5CC0070 /* LaunchScreen.storyboard in Resources */,
+				E5CC0072 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+/* Begin PBXSourcesBuildPhase section */
+		E5CC0031 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E5CC0001 /* ClaudeCodeApp.swift in Sources */,
+				E5CC0003 /* MainView.swift in Sources */,
+				E5CC0005 /* TerminalView.swift in Sources */,
+				E5CC0007 /* SettingsView.swift in Sources */,
+				E5CC0009 /* SplashView.swift in Sources */,
+				E5CC000B /* AppConfig.swift in Sources */,
+				E5CC000D /* ISHConnector.swift in Sources */,
+				E5CC000F /* ClaudeCodeManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+/* Begin XCBuildConfiguration section */
+		E5CC0052 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = "15.0";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_NON_MODULAR_INCLUDE_PATH_IN_MAP = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		E5CC0053 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = "15.0";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_NON_MODULAR_INCLUDE_PATH_IN_MAP = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		E5CC0054 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "BRW9F79RS3.app.perseus4004.sunset349";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				CODE_SIGN_STYLE = Manual;
+				PROVISIONING_PROFILE_SPECIFIER = "00008110-00180D991E62401ERHN8O3";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = "BRW9F79RS3";
+				ENABLE_PREVIEWS = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				INFOPLIST_FILE = ClaudeCode/Resources/Info.plist;
+				LD_RUN_PATH = "$(TOOLCHAINS_DIR)/usr/lib";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				GENERATE_INFOPLIST_FILE = NO;
+			};
+			name = Debug;
+		};
+		E5CC0055 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "BRW9F79RS3.app.perseus4004.sunset349";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				CODE_SIGN_STYLE = Manual;
+				PROVISIONING_PROFILE_SPECIFIER = "00008110-00180D991E62401ERHN8O3";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = "BRW9F79RS3";
+				ENABLE_PREVIEWS = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				INFOPLIST_FILE = ClaudeCode/Resources/Info.plist;
+				LD_RUN_PATH = "$(TOOLCHAINS_DIR)/usr/lib";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				GENERATE_INFOPLIST_FILE = NO;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+/* Begin XCConfigurationList section */
+		E5CC0050 /* Build configuration list for PBXNativeTarget "ClaudeCode" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E5CC0054 /* Debug */,
+				E5CC0055 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E5CC0051 /* Build configuration list for PBXProject */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E5CC0052 /* Debug */,
+				E5CC0053 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E5CC0040 /* Project object */;
+}

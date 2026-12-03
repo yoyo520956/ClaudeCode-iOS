@@ -1,0 +1,139 @@
+name: build-ipa
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'ClaudeCode/**'
+      - 'ci/**'
+      - '.github/workflows/build-ipa.yml'
+
+jobs:
+  build:
+    runs-on: macos-15  # GitHub 免费仓库可用 larger runner: xcode-27 也可
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: 安装 Apple 证书
+        env:
+          CERT_PASSWORD_SECRET: ${{ secrets.CERT_PASSWORD }}
+        run: |
+          set -e
+          # 证书 base64：优先取 secrets，否则用仓库内 ci/
+          if [ -n "${{ secrets.BUILD_CERTIFICATE_BASE64 }}" ]; then
+            echo "${{ secrets.BUILD_CERTIFICATE_BASE64 }}" | base64 --decode > cert.p12
+          else
+            base64 --decode -o cert.p12 ci/cert.p12.base64
+          fi
+
+          # 密码：优先 secrets，否则用仓库内 ci/cert-password.txt
+          if [ -n "$CERT_PASSWORD_SECRET" ]; then
+            CERT_PW="$CERT_PASSWORD_SECRET"
+          else
+            CERT_PW="$(cat ci/cert-password.txt)"
+          fi
+          echo "CERT_PW=$CERT_PW" >> $GITHUB_ENV
+
+          # 创建临时 keychain 并导入证书
+          security create-keychain -p "" build.keychain
+          security default-keychain -s build.keychain
+          security unlock-keychain -p "" build.keychain
+          security set-keychain-settings build.keychain
+          security import cert.p12 -k build.keychain -P "$CERT_PW" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "" build.keychain
+          security list-keychains -d user -s build.keychain
+
+      - name: 安装描述文件
+        run: |
+          set -e
+          if [ -n "${{ secrets.BUILD_PROVISION_PROFILE_BASE64 }}" ]; then
+            echo "${{ secrets.BUILD_PROVISION_PROFILE_BASE64 }}" | base64 --decode > profile.mobileprovision
+          else
+            base64 --decode -o profile.mobileprovision ci/profile.mobileprovision.base64
+          fi
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          # 取 UUID 作为文件名
+          PROFILE_UUID=$(python3 - <<'PY'
+import plistlib
+with open('profile.mobileprovision','rb') as f:
+    data=f.read()
+s=data.find(b'<?xml'); e=data.rfind(b'</plist>')
+d=plistlib.loads(data[s:e+8])
+print(d.get('UUID',''))
+PY
+)
+          cp profile.mobileprovision "$HOME/Library/MobileDevice/Provisioning Profiles/$PROFILE_UUID.mobileprovision"
+          echo "PROFILE_UUID=$PROFILE_UUID" >> $GITHUB_ENV
+          echo "Installed profile: $PROFILE_UUID"
+
+      - name: 查看可用签名身份
+        run: |
+          security find-identity -v -p codesigning || true
+          ls "$HOME/Library/MobileDevice/Provisioning Profiles/" || true
+
+      - name: Archive 编译
+        run: |
+          set -e
+          cd ClaudeCode
+          xcodebuild \
+            -project ClaudeCode.xcodeproj \
+            -scheme ClaudeCode \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/ClaudeCode.xcarchive" \
+            CODE_SIGN_IDENTITY="iPhone Developer" \
+            DEVELOPMENT_TEAM="BRW9F79RS3" \
+            PROVISIONING_PROFILE_SPECIFIER="$PROFILE_UUID" \
+            PRODUCT_BUNDLE_IDENTIFIER="BRW9F79RS3.app.perseus4004.sunset349" \
+            clean archive | xcpretty || true
+
+      - name: 导出 IPA
+        run: |
+          set -e
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key>
+            <string>development</string>
+            <key>teamID</key>
+            <string>BRW9F79RS3</string>
+            <key>compileBitcode</key>
+            <false/>
+            <key>uploadSymbols</key>
+            <false/>
+          </dict>
+          </plist>
+          PLIST
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/ClaudeCode.xcarchive" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" || \
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/ClaudeCode.xcarchive" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -allowProvisioningUpdates
+          ls -la "$RUNNER_TEMP/export"
+
+      - name: 定位 IPA 并上传
+        run: |
+          set -e
+          IPA=$(find "$RUNNER_TEMP/export" -name "*.ipa" | head -1)
+          if [ -z "$IPA" ]; then echo "❌ 未找到 IPA"; exit 1; fi
+          cp "$IPA" "$RUNNER_TEMP/ClaudeCode.ipa"
+          echo "IPA ready: $RUNNER_TEMP/ClaudeCode.ipa"
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClaudeCode-ipa
+          path: ${{ runner.temp }}/ClaudeCode.ipa
+          retention-days: 30
+
+      - name: 完成提示
+        run: echo "✅ 构建完成，IPA 已作为 artifact 上传，可在本 run 的 Artifacts 下载。"
