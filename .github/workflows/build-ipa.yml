@@ -11,7 +11,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15  # GitHub 免费仓库可用 larger runner: xcode-27 也可
+    runs-on: macos-14
     timeout-minutes: 45
     steps:
       - name: Checkout
