@@ -1,13 +1,8 @@
 name: build-ipa
 
 on:
-  workflow_dispatch:
   push:
     branches: [ main ]
-    paths:
-      - 'ClaudeCode/**'
-      - 'ci/**'
-      - '.github/workflows/build-ipa.yml'
 
 jobs:
   build:
